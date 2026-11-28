@@ -11,7 +11,7 @@ import { BestChoiceCard } from "@/components/BestChoiceCard";
 import { SummaryPanel } from "@/components/SummaryPanel";
 import { UnderstoodStrip } from "@/components/UnderstoodStrip";
 import { BestChoiceSkeleton, ProductSkeleton } from "@/components/Skeletons";
-import { EmptyState, ErrorState, IdleState } from "@/components/States";
+import { EmptyState, ErrorState } from "@/components/States";
 import { HowToUse } from "@/components/HowToUse";
 import { ResultsToolbar, type SortKey } from "@/components/ResultsToolbar";
 import { Button } from "@/components/ui/button";
@@ -191,10 +191,7 @@ const Index = () => {
           className="container py-10 sm:py-14"
         >
           {state.status === "idle" && (
-            <div className="space-y-8">
-              <IdleState />
-              <HowToUse onTryExample={(q) => { setQuery(q); runSearch(q); }} />
-            </div>
+            <HowToUse onTryExample={(q) => { setQuery(q); runSearch(q); }} />
           )}
 
           {state.status === "loading" && (
