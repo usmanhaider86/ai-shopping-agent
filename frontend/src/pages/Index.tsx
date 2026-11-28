@@ -12,6 +12,7 @@ import { SummaryPanel } from "@/components/SummaryPanel";
 import { UnderstoodStrip } from "@/components/UnderstoodStrip";
 import { BestChoiceSkeleton, ProductSkeleton } from "@/components/Skeletons";
 import { EmptyState, ErrorState, IdleState } from "@/components/States";
+import { HowToUse } from "@/components/HowToUse";
 import { ResultsToolbar, type SortKey } from "@/components/ResultsToolbar";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -189,7 +190,12 @@ const Index = () => {
           aria-busy={isLoading}
           className="container py-10 sm:py-14"
         >
-          {state.status === "idle" && <IdleState />}
+          {state.status === "idle" && (
+            <div className="space-y-8">
+              <IdleState />
+              <HowToUse onTryExample={(q) => { setQuery(q); runSearch(q); }} />
+            </div>
+          )}
 
           {state.status === "loading" && (
             <div className="space-y-8">
